@@ -48,6 +48,8 @@ import android.provider.MediaStore;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+
+import com.almalence.opencam.lut.LUTFilterPlugin;
 import android.view.ViewGroup.LayoutParams;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -175,6 +177,10 @@ public class PluginManager extends PluginManagerBase
 		InfosetVFPlugin infosetVFPlugin = new InfosetVFPlugin();
 		pluginList.put(infosetVFPlugin.getID(), infosetVFPlugin);
 		listVF.add(infosetVFPlugin);
+
+		LUTFilterPlugin lutFilterPlugin = new LUTFilterPlugin();
+		pluginList.put(lutFilterPlugin.getID(), lutFilterPlugin);
+		listVF.add(lutFilterPlugin);
 
 		// Capture
 		CapturePlugin testCapturePlugin = new CapturePlugin();

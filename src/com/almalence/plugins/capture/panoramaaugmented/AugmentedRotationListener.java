@@ -131,7 +131,8 @@ public class AugmentedRotationListener implements SensorEventListener
 						break;
 
 					case Sensor.TYPE_GYROSCOPE:
-						VfGyroSensor.FixDrift(event.values, updateDrift);
+						if (VfGyroSensor.isNativeAvailable())
+							VfGyroSensor.FixDrift(event.values, updateDrift);
 						this.gyroFunction(event);
 						accelerometerValueIsFresh = false;
 						break;

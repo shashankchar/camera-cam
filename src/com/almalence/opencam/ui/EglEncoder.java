@@ -27,11 +27,15 @@ import android.opengl.EGLExt;
 import android.opengl.EGLSurface;
 import android.opengl.GLES11Ext;
 import android.opengl.GLES20;
+import android.opengl.GLES30;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.util.Log;
 import android.view.Surface;
+
+import com.almalence.opencam.lut.CubeLutParser;
+import com.almalence.opencam.lut.LutEffect;
 
 @SuppressLint("NewApi")
 public class EglEncoder implements Runnable
@@ -137,8 +141,11 @@ public class EglEncoder implements Runnable
 																			// I-frames
 
 	private static final int		EGL_RECORDABLE_ANDROID	= 0x3142;
-	public static final int[]		EGL_ATTRIB_LIST			= { EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8,
+	public static final int[]		EGL_ATTRIB_LIST_ES2		= { EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8,
 			EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8, EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
+			EGL_RECORDABLE_ANDROID, 1, EGL14.EGL_NONE		};
+	public static final int[]		EGL_ATTRIB_LIST_ES3		= { EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8,
+			EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8, EGL14.EGL_RENDERABLE_TYPE, EGLExt.EGL_OPENGL_ES3_BIT_KHR,
 			EGL_RECORDABLE_ANDROID, 1, EGL14.EGL_NONE		};
 
 	private final String			outputPath;
@@ -168,6 +175,10 @@ public class EglEncoder implements Runnable
 	private final FloatBuffer		UV_BUFFER;
 
 	private AudioRecorder			audioRecorder;
+	private LutEffect				lutEffect;
+	private CubeLutParser.CubeLut	lut;
+	private boolean					applyLut;
+	private int						eglVersion				= 2;
 
 	private volatile boolean		paused					= true;
 
@@ -236,6 +247,25 @@ public class EglEncoder implements Runnable
 
 		this.hProgram = loadShader(SHADER_VERTEX, SHADER_FRAGMENT);
 		this.hProgramWithRotation = loadShader(SHADER_VERTEX_WITH_ROTATION, SHADER_FRAGMENT);
+	}
+
+	public static int[] getEglAttribList(int version)
+	{
+		return version >= 3 ? EGL_ATTRIB_LIST_ES3 : EGL_ATTRIB_LIST_ES2;
+	}
+
+	public void setLut(CubeLutParser.CubeLut lut, boolean applyLut)
+	{
+		this.lut = lut;
+		this.applyLut = applyLut && lut != null;
+		if (this.applyLut)
+		{
+			this.eglVersion = 3;
+		}
+		if (this.lutEffect != null)
+		{
+			this.lutEffect.setLut(lut);
+		}
 	}
 
 	public String getPath()
@@ -366,6 +396,19 @@ public class EglEncoder implements Runnable
 		GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
 
 		GLES20.glViewport(0, 0, this.mWidth, this.mHeight);
+
+		if (applyLut && lut != null)
+		{
+			if (lutEffect == null)
+			{
+				lutEffect = new LutEffect();
+				lutEffect.init();
+				lutEffect.setLut(lut);
+			}
+			float[] lutMatrix = transform != null ? transform : identityMatrix();
+			lutEffect.draw(texture, lutMatrix, true);
+			return;
+		}
 
 		if (transform == null) {
 			GLES20.glUseProgram(this.hProgram);
@@ -604,6 +647,11 @@ public class EglEncoder implements Runnable
 			this.mInputSurface.release();
 			this.mInputSurface = null;
 		}
+		if (this.lutEffect != null)
+		{
+			this.lutEffect.release();
+			this.lutEffect = null;
+		}
 		if (this.mMuxer != null)
 		{
 			this.mMuxer.stop();
@@ -765,7 +813,7 @@ public class EglEncoder implements Runnable
 		{
 			EGLConfig[] configs = new EGLConfig[1];
 			int[] numConfigs = new int[1];
-			if (!EGL14.eglChooseConfig(mEGLDisplay, EGL_ATTRIB_LIST, 0, configs, 0, configs.length, numConfigs, 0))
+			if (!EGL14.eglChooseConfig(mEGLDisplay, getEglAttribList(version), 0, configs, 0, configs.length, numConfigs, 0))
 			{
 				Log.w(TAG, "unable to find RGB8888 / " + version + " EGLConfig");
 				return null;
@@ -786,8 +834,20 @@ public class EglEncoder implements Runnable
 			}
 
 			// this.eglContext = EGL14.eglGetCurrentContext();
-			int[] attrib2_list = { EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE };
-			EGLConfig config = getConfig(FLAG_RECORDABLE, 2, eglDisplay);
+			int requestedVersion = 2;
+			if (mEglContext != null)
+			{
+				requestedVersion = EGL14.eglQueryContext(this.eglDisplay, mEglContext, EGL14.EGL_CONTEXT_CLIENT_VERSION, new int[1], 0)
+						? 3 : 2;
+			}
+			int[] versionHolder = new int[1];
+			if (mEglContext != null && EGL14.eglQueryContext(this.eglDisplay, mEglContext, EGL14.EGL_CONTEXT_CLIENT_VERSION,
+					versionHolder, 0))
+			{
+				requestedVersion = versionHolder[0] >= 3 ? 3 : 2;
+			}
+			int[] attrib2_list = { EGL14.EGL_CONTEXT_CLIENT_VERSION, requestedVersion, EGL14.EGL_NONE };
+			EGLConfig config = getConfig(FLAG_RECORDABLE, requestedVersion, eglDisplay);
 			this.eglContext = EGL14.eglCreateContext(eglDisplay, config, mEglContext, attrib2_list, 0);
 
 			if (this.eglContext == EGL14.EGL_NO_CONTEXT)
@@ -800,7 +860,7 @@ public class EglEncoder implements Runnable
 
 			EGLConfig[] configs = new EGLConfig[1];
 			int[] numConfigs = new int[1];
-			EGL14.eglChooseConfig(this.eglDisplay, EGL_ATTRIB_LIST, 0, configs, 0, configs.length, numConfigs, 0);
+			EGL14.eglChooseConfig(this.eglDisplay, getEglAttribList(requestedVersion), 0, configs, 0, configs.length, numConfigs, 0);
 			checkEglError("eglCreateContext RGB888+recordable ES2");
 
 			// Create a window surface, and attach it to the Surface we
@@ -877,6 +937,15 @@ public class EglEncoder implements Runnable
 				throw new RuntimeException(msg + ": EGL error: 0x" + Integer.toHexString(error));
 			}
 		}
+	}
+
+	private static float[] identityMatrix()
+	{
+		return new float[] {
+				1.0f, 0.0f, 0.0f, 0.0f,
+				0.0f, 1.0f, 0.0f, 0.0f,
+				0.0f, 0.0f, 1.0f, 0.0f,
+				0.0f, 0.0f, 0.0f, 1.0f };
 	}
 
 	// EglEncoder working in it's own thread.

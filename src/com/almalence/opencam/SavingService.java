@@ -71,6 +71,9 @@ import android.util.Size;
 import android.widget.Toast;
 
 import com.almalence.SwapHeap;
+import com.almalence.opencam.lut.CpuLutApplier;
+import com.almalence.opencam.lut.CubeLutParser;
+import com.almalence.opencam.lut.LutManager;
 import com.almalence.plugins.export.ExifDriver.ExifDriver;
 import com.almalence.plugins.export.ExifDriver.ExifManager;
 import com.almalence.plugins.export.ExifDriver.Values.ValueByteArray;
@@ -214,6 +217,8 @@ public class SavingService extends NotificationService
 			ContentValues values = null;
 
 			boolean hasDNGResult = false;
+			LutManager lutManager = new LutManager(getApplicationContext());
+			CubeLutParser.CubeLut bakedLut = lutManager.shouldBakeToOutput() ? lutManager.getSelectedLut() : null;
 			for (int i = 1; i <= imagesAmount; i++)
 			{
 				hasDNGResult = false;
@@ -568,6 +573,8 @@ public class SavingService extends NotificationService
 			ContentValues values = null;
 
 			boolean hasDNGResult = false;
+			LutManager lutManager = new LutManager(getApplicationContext());
+			CubeLutParser.CubeLut bakedLut = lutManager.shouldBakeToOutput() ? lutManager.getSelectedLut() : null;
 			for (int i = 1; i <= imagesAmount; i++)
 			{
 				hasDNGResult = false;
@@ -841,6 +848,11 @@ public class SavingService extends NotificationService
 						matrix.postRotate((additionalRotationValue + 360) % 360);
 						rotateImage(bufFile, matrix);
 					}
+				}
+
+				if (!hasDNGResult && bakedLut != null)
+				{
+					CpuLutApplier.applyLutToJpegFile(bufFile, bakedLut, jpegQuality);
 				}
 
 				if (useGeoTaggingPrefExport)

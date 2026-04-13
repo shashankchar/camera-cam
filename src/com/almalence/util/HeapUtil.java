@@ -21,6 +21,7 @@ package com.almalence.util;
  */
 public class HeapUtil
 {
+	private static boolean nativeAvailable = false;
 
 	/**
 	 * Return information about native heap memory:
@@ -28,12 +29,30 @@ public class HeapUtil
 	 * [0] = megabytes used [1] = megabytes free
 	 */
 	public static native int[] getMemoryInfo();
+
+	public static boolean isNativeAvailable()
+	{
+		return nativeAvailable;
+	}
+
+	public static int[] getMemoryInfoSafe()
+	{
+		if (nativeAvailable)
+		{
+			return getMemoryInfo();
+		}
+
+		Runtime runtime = Runtime.getRuntime();
+		long used = runtime.totalMemory() - runtime.freeMemory();
+		long free = runtime.maxMemory() - used;
+		return new int[] { (int) (used / 1000000L), (int) (free / 1000000L) };
+	}
 	
 	//Method based on similar method from AugmentedPanorama plugin.
 	public static long getAmountOfMemoryToFitFrames()
 	{
 		// activityManager returning crap (way less than really available)
-		final int[] mi = HeapUtil.getMemoryInfo();
+		final int[] mi = HeapUtil.getMemoryInfoSafe();
 
 		//Log.e(TAG, "Memory: used: " + mi[0] + "Mb  free: " + mi[1] + "Mb");
 
@@ -49,7 +68,14 @@ public class HeapUtil
 
 	static
 	{
-		System.loadLibrary("utils-image");
-		System.loadLibrary("utils-jni");
+		try
+		{
+			System.loadLibrary("utils-image");
+			System.loadLibrary("utils-jni");
+			nativeAvailable = true;
+		} catch (Throwable e)
+		{
+			nativeAvailable = false;
+		}
 	}
 }

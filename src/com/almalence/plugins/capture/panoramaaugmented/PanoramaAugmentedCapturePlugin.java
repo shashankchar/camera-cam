@@ -1011,7 +1011,7 @@ public class PanoramaAugmentedCapturePlugin extends PluginCapture
 	public static long getAmountOfMemoryToFitFrames()
 	{
 		// activityManager returning crap (way less than really available)
-		final int[] mi = HeapUtil.getMemoryInfo();
+		final int[] mi = HeapUtil.getMemoryInfoSafe();
 
 		//Log.e(TAG, "Memory: used: " + mi[0] + "Mb  free: " + mi[1] + "Mb");
 

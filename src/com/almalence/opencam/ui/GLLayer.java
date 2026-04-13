@@ -70,6 +70,7 @@ public class GLLayer extends GLSurfaceView implements SurfaceHolder.Callback, Re
 
 	private volatile int		texture_preview;
 	private SurfaceTexture		surfaceTexture;
+	private int					clientVersion;
 
 	public GLLayer(Context c, int version)
 	{
@@ -85,6 +86,7 @@ public class GLLayer extends GLSurfaceView implements SurfaceHolder.Callback, Re
 
 	private void init(final int version)
 	{
+		this.clientVersion = version;
 		this.setEGLContextClientVersion(version);
 		if (version >= 2 && VERSION.SDK_INT >= VERSION_CODES.JELLY_BEAN_MR2)
 		{
@@ -95,7 +97,7 @@ public class GLLayer extends GLSurfaceView implements SurfaceHolder.Callback, Re
 				{
 					EGLConfig[] configs = new EGLConfig[1];
 					int[] numConfigs = new int[1];
-					egl.eglChooseConfig(display, EglEncoder.EGL_ATTRIB_LIST, configs, configs.length, numConfigs);
+					egl.eglChooseConfig(display, EglEncoder.getEglAttribList(clientVersion), configs, configs.length, numConfigs);
 
 					return configs[0];
 				}

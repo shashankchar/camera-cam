@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreference
+        android:key="lut_enabled"
+        android:title="@string/lut_enabled"
+        android:summary="@string/lut_enabled_summary"
+        android:defaultValue="false" />
+
+    <Preference
+        android:key="lut_manager"
+        android:title="@string/lut_manager"
+        android:summary="@string/lut_manager_summary" />
+
+    <Preference
+        android:key="lut_import"
+        android:title="@string/lut_import"
+        android:summary="@string/lut_import_summary" />
+
+    <ListPreference
+        android:key="lut_current"
+        android:title="@string/lut_current"
+        android:defaultValue="none" />
+
+    <SwitchPreference
+        android:key="lut_bake"
+        android:title="@string/lut_bake"
+        android:summary="@string/lut_bake_summary"
+        android:defaultValue="false" />
+
+</PreferenceScreen>

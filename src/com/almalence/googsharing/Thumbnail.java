@@ -614,6 +614,9 @@ public class Thumbnail
 			try
 			{
 				retriever.release();
+			} catch (IOException ex)
+			{
+				// Ignore failures while cleaning up.
 			} catch (RuntimeException ex)
 			{
 				// Ignore failures while cleaning up.

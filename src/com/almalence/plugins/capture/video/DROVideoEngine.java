@@ -28,6 +28,7 @@ import android.widget.Toast;
 //<!-- -+-
 import com.almalence.opencam.ApplicationScreen;
 import com.almalence.opencam.cameracontroller.CameraController;
+import com.almalence.opencam.lut.LutManager;
 import com.almalence.opencam.ui.EglEncoder;
 
 //-+- -->
@@ -179,6 +180,8 @@ public class DROVideoEngine
 										DROVideoEngine.this.previewHeight, 24, 20000000,
 										(ApplicationScreen.getGUIManager().getImageDataOrientation() + orientation)%360,
 										EGL14.eglGetCurrentContext());
+								LutManager lutManager = new LutManager(ApplicationScreen.getMainContext());
+								DROVideoEngine.this.encoder.setLut(lutManager.getSelectedLut(), lutManager.shouldBakeToOutput());
 							} catch (RuntimeException e)
 							{
 								e.printStackTrace();

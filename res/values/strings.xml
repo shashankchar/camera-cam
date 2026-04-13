@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources>
-
+    <string name="lut_title">LUT</string>
+    <string name="lut_enabled">Enable LUT</string>
+    <string name="lut_enabled_summary">Enable real-time 3D LUT processing on the Camera2 preview.</string>
+    <string name="lut_manager">LUT Manager</string>
+    <string name="lut_manager_summary">Browse imported .cube LUTs and switch the active look.</string>
+    <string name="lut_import">Import LUT</string>
+    <string name="lut_import_summary">Import a standard .cube 3D LUT from storage.</string>
+    <string name="lut_current">Current LUT</string>
+    <string name="lut_bake">Bake to Video</string>
+    <string name="lut_bake_summary">Apply the same LUT in GPU recording paths instead of display-only preview.</string>
+    <string name="lut_none">None</string>
+    <string name="lut_neutral">Neutral</string>
+    <string name="lut_film">Film Contrast</string>
+    <string name="lut_imported">Imported LUT: %1$s</string>
+    <string name="lut_imported_default_name">Imported LUT</string>
+    <string name="lut_builtin_label">Built-in</string>
+    <string name="lut_imported_label">Imported .cube</string>
 </resources>

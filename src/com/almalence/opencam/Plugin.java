@@ -33,6 +33,7 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 import android.annotation.TargetApi;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
@@ -276,6 +277,14 @@ public abstract class Plugin
 	public void onPreviewFrame(byte[] data)
 	{
 		
+	}
+
+	public void onFrameAvailable()
+	{
+	}
+
+	public void onActivityResult(int requestCode, int resultCode, Intent data)
+	{
 	}
 
 	@TargetApi(21)

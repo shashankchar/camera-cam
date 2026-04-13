@@ -115,6 +115,7 @@ import com.almalence.opencam.MainScreen;
 import com.almalence.opencam.Mode;
 import com.almalence.opencam.Plugin;
 import com.almalence.opencam.PluginManager;
+import com.almalence.opencam.lut.LUTFilterPlugin;
 import com.almalence.opencam.PluginType;
 import com.almalence.opencam.Preferences;
 import com.almalence.opencam.R;
@@ -1734,31 +1735,33 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 
 	private void settingsModeClicked(int mode, int system_name)
 	{
-		switch (mode)
+		if (mode == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			setSceneMode(system_name, true);
-			break;
-		case MODE_WB:
+		}
+		else if (mode == MODE_WB)
+		{
 			setWhiteBalance(system_name, true);
-			break;
-		case MODE_FOCUS:
+		}
+		else if (mode == MODE_FOCUS)
+		{
 			setFocusMode(system_name, true);
-			break;
-		case MODE_FLASH:
+		}
+		else if (mode == MODE_FLASH)
+		{
 			setFlashMode(system_name, true);
-			break;
-		case MODE_ISO:
+		}
+		else if (mode == MODE_ISO)
+		{
 			setISO(system_name, true);
-			break;
-		case MODE_MET:
+		}
+		else if (mode == MODE_MET)
+		{
 			setMeteringMode(system_name, true);
-			break;
-		case MODE_CAM:
+		}
+		else if (mode == MODE_CAM)
+		{
 			setCameraMode(system_name, true);
-			break;
-		default:
-			break;
 		}
 	}
 
@@ -3267,25 +3270,40 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 		else if (!param.equals("") && com.almalence.util.Util.isNumeric(param))
 		{
 			int cameraParameter = Integer.valueOf(param);
-			switch (cameraParameter)
+			if (cameraParameter == MODE_EV)
 			{
-			case MODE_EV:
 				return true;
-			case MODE_SCENE:
+			}
+			else if (cameraParameter == MODE_SCENE)
+			{
 				return mSceneModeSupported;
-			case MODE_WB:
+			}
+			else if (cameraParameter == MODE_WB)
+			{
 				return mWBSupported;
-			case MODE_FLASH:
+			}
+			else if (cameraParameter == MODE_FLASH)
+			{
 				return mFlashModeSupported;
-			case MODE_FOCUS:
+			}
+			else if (cameraParameter == MODE_FOCUS)
+			{
 				return mFocusModeSupported;
-			case MODE_ISO:
+			}
+			else if (cameraParameter == MODE_ISO)
+			{
 				return mISOSupported;
-			case MODE_MET:
+			}
+			else if (cameraParameter == MODE_MET)
+			{
 				return mMeteringAreasSupported;
-			case MODE_SELF_TIMER:
+			}
+			else if (cameraParameter == MODE_SELF_TIMER)
+			{
 				return true;
-			case MODE_IMAGE_SIZE:
+			}
+			else if (cameraParameter == MODE_IMAGE_SIZE)
+			{
 				if (PluginManager.getInstance().getActiveModeID().equals("video")
 						|| (PluginManager.getInstance().getActiveModeID().equals("nightmode") && CameraController
 								.isUseCamera2()))
@@ -3293,12 +3311,14 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 					return false;
 				}
 				return true;
-			case MODE_COLLOR_EFFECT:
+			}
+			else if (cameraParameter == MODE_COLLOR_EFFECT)
+			{
 				return mCollorEffectsSupported;
-			case MODE_CAM:
+			}
+			else if (cameraParameter == MODE_CAM)
+			{
 				return mCameraChangeSupported;
-			default:
-				break;
 			}
 		}
 
@@ -3973,59 +3993,65 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 		while (it.hasNext())
 		{
 			Integer id = it.next();
-			switch (id)
+			if (id == R.id.evButton)
 			{
-			case R.id.evButton:
 				if (mEVSupported)
 					addQuickSetting(SettingsType.EV, true);
-				break;
-			case R.id.sceneButton:
+			}
+			else if (id == R.id.sceneButton)
+			{
 				if (mSceneModeSupported)
 					addQuickSetting(SettingsType.SCENE, true);
-				break;
-			case R.id.wbButton:
+			}
+			else if (id == R.id.wbButton)
+			{
 				if (mWBSupported)
 					addQuickSetting(SettingsType.WB, true);
-				break;
-			case R.id.focusButton:
+			}
+			else if (id == R.id.focusButton)
+			{
 				if (mFocusModeSupported)
 					addQuickSetting(SettingsType.FOCUS, true);
-				break;
-			case R.id.flashButton:
+			}
+			else if (id == R.id.flashButton)
+			{
 				if (mFlashModeSupported)
 					addQuickSetting(SettingsType.FLASH, true);
-				break;
-			case R.id.isoButton:
+			}
+			else if (id == R.id.isoButton)
+			{
 				if (mISOSupported)
 					addQuickSetting(SettingsType.ISO, true);
-				break;
-			case R.id.meteringButton:
+			}
+			else if (id == R.id.meteringButton)
+			{
 				if (mMeteringAreasSupported)
 					addQuickSetting(SettingsType.METERING, true);
-				break;
-			case R.id.camerachangeButton:
+			}
+			else if (id == R.id.camerachangeButton)
+			{
 				if (mCameraChangeSupported)
 					addQuickSetting(SettingsType.CAMERA, true);
-				break;
-			case R.id.selfTimerButton:
+			}
+			else if (id == R.id.selfTimerButton)
+			{
 				addQuickSetting(SettingsType.SELF_TIMER, true);
-				break;
-			case R.id.imageSizeButton:
+			}
+			else if (id == R.id.imageSizeButton)
+			{
 				if (!PluginManager.getInstance().getActiveModeID().equals("video")
 						&& !(PluginManager.getInstance().getActiveModeID().equals("nightmode") && CameraController
 								.isUseCamera2()))
 				{
 					addQuickSetting(SettingsType.IMAGE_SIZE, true);
 				}
-				break;
-			case R.id.colorEffectButton:
+			}
+			else if (id == R.id.colorEffectButton)
+			{
 				if (mCollorEffectsSupported)
 				{
 					addQuickSetting(SettingsType.COLLOR_EFFECT, true);
 				}
-				break;
-			default:
-				break;
 			}
 		}
 
@@ -4399,59 +4425,65 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 			// If such camera feature is supported then add a button to settings
 			// menu
 			Integer id = it.next();
-			switch (id)
+			if (id == R.id.evButton)
 			{
-			case R.id.evButton:
 				if (mEVSupported)
 					addQuickSetting(SettingsType.EV, false);
-				break;
-			case R.id.sceneButton:
+			}
+			else if (id == R.id.sceneButton)
+			{
 				if (mSceneModeSupported)
 					addQuickSetting(SettingsType.SCENE, false);
-				break;
-			case R.id.wbButton:
+			}
+			else if (id == R.id.wbButton)
+			{
 				if (mWBSupported)
 					addQuickSetting(SettingsType.WB, false);
-				break;
-			case R.id.focusButton:
+			}
+			else if (id == R.id.focusButton)
+			{
 				if (mFocusModeSupported)
 					addQuickSetting(SettingsType.FOCUS, false);
-				break;
-			case R.id.flashButton:
+			}
+			else if (id == R.id.flashButton)
+			{
 				if (mFlashModeSupported)
 					addQuickSetting(SettingsType.FLASH, false);
-				break;
-			case R.id.isoButton:
+			}
+			else if (id == R.id.isoButton)
+			{
 				if (mISOSupported)
 					addQuickSetting(SettingsType.ISO, false);
-				break;
-			case R.id.meteringButton:
+			}
+			else if (id == R.id.meteringButton)
+			{
 				if (mMeteringAreasSupported)
 					addQuickSetting(SettingsType.METERING, false);
-				break;
-			case R.id.camerachangeButton:
+			}
+			else if (id == R.id.camerachangeButton)
+			{
 				if (mCameraChangeSupported)
 					addQuickSetting(SettingsType.CAMERA, false);
-				break;
-			case R.id.selfTimerButton:
+			}
+			else if (id == R.id.selfTimerButton)
+			{
 				addQuickSetting(SettingsType.SELF_TIMER, false);
-				break;
-			case R.id.imageSizeButton:
+			}
+			else if (id == R.id.imageSizeButton)
+			{
 				if (!PluginManager.getInstance().getActiveModeID().equals("video")
 						&& !(PluginManager.getInstance().getActiveModeID().equals("nightmode") && CameraController
 								.isUseCamera2()))
 				{
 					addQuickSetting(SettingsType.IMAGE_SIZE, false);
 				}
-				break;
-			case R.id.colorEffectButton:
+			}
+			else if (id == R.id.colorEffectButton)
+			{
 				if (mCollorEffectsSupported)
 				{
 					addQuickSetting(SettingsType.COLLOR_EFFECT, false);
 				}
-				break;
-			default:
-				break;
 			}
 		}
 
@@ -5431,23 +5463,21 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 			}
 		}
 
-		switch (id)
+		if (id == R.id.buttonSelectMode)
 		{
-		// BOTTOM BUTTONS - Modes, Shutter
-		case R.id.buttonSelectMode:
 			if (quickControlsChangeVisible || settingsControlsVisible)
-				break;
+				return;
 
 			if (!modeSelectorVisible)
 				showModeList();
 			else
 				hideModeList();
-			break;
-
-		case R.id.buttonShutter:
+		}
+		else if (id == R.id.buttonShutter)
+		{
 			if (quickControlsChangeVisible || settingsControlsVisible)
 			{
-				break;
+				return;
 			}
 
 			if (quickControlsVisible)
@@ -5456,313 +5486,307 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 				unselectPrimaryTopMenuButtons(-1);
 				guiView.findViewById(R.id.topPanel).setVisibility(View.VISIBLE);
 				quickControlsVisible = false;
-				break;
+				return;
 			}
 
 			shutterButtonPressed();
-			break;
-
-		case R.id.buttonGallery:
+		}
+		else if (id == R.id.buttonGallery)
+		{
 			if (quickControlsChangeVisible || settingsControlsVisible)
-				break;
+				return;
 
 			openGallery(false);
-			break;
+		}
+		else if (id == R.id.evButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
 
-		// TOP MENU BUTTONS - Scene mode, white balance, focus mode, flash mode,
-		// settings
-		case R.id.evButton:
+			if (!isEVEnabled)
 			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isEVEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				LinearLayout layout = (LinearLayout) guiView.findViewById(R.id.evLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					unselectPrimaryTopMenuButtons(MODE_EV);
-					hideSecondaryMenus();
-					showParams(MODE_EV);
-					quickControlsVisible = true;
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
 			}
-			break;
-		case R.id.sceneButton:
+
+			LinearLayout layout = (LinearLayout) guiView.findViewById(R.id.evLayout);
+			if (layout.getVisibility() == View.GONE)
 			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isSceneEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.scenemodeLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_SCENE);
-					hideSecondaryMenus();
-					showParams(MODE_SCENE);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.wbButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isWBEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.wbLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_WB);
-					hideSecondaryMenus();
-					showParams(MODE_WB);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.focusButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isFocusEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.focusmodeLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_FOCUS);
-					hideSecondaryMenus();
-					showParams(MODE_FOCUS);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.flashButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isFlashEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.flashmodeLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_FLASH);
-					hideSecondaryMenus();
-					showParams(MODE_FLASH);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.isoButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isIsoEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.isoLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_ISO);
-					hideSecondaryMenus();
-					showParams(MODE_ISO);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.meteringButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				if (!isMeteringEnabled)
-				{
-					showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
-							ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
-					break;
-				}
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.meteringLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_MET);
-					hideSecondaryMenus();
-					showParams(MODE_MET);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.selfTimerButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				boolean show = preferences.getBoolean(MainScreen.sShowDelayedCapturePref, false);
-				if (show)
-				{
-					preferences.edit().putBoolean(MainScreen.sShowDelayedCapturePref, false).commit();
-				} else
-				{
-					preferences.edit().putBoolean(MainScreen.sShowDelayedCapturePref, true).commit();
-				}
-
-				RotateImageView but = (RotateImageView) topMenuButtons.get(MODE_SELF_TIMER);
-				int icon_id = ICON_QC_SELF_TIMER_ACTIVE;
-				if (show)
-				{
-					icon_id = ICON_QC_SELF_TIMER_INACTIVE;
-				}
-				but.setImageDrawable(ApplicationScreen.getAppResources().getDrawable(icon_id));
-
-				initSettingsMenu(false);
+				unselectPrimaryTopMenuButtons(MODE_EV);
 				hideSecondaryMenus();
-				unselectPrimaryTopMenuButtons(-1);
-
-				boolean showDelayedCapturePrefCommon = preferences
-						.getBoolean(MainScreen.sShowDelayedCapturePref, false);
-				if (selfTimer == null)
-				{
-					selfTimer = new SelfTimerAndPhotoTimeLapse();
-				}
-				selfTimer.addSelfTimerControl(showDelayedCapturePrefCommon);
+				showParams(MODE_EV);
+				quickControlsVisible = true;
 			}
-			break;
-		case R.id.camerachangeButton:
+			else
 			{
-				// If mode is not video or single, then just switch back/front
-				// camera.
-				int iCamerasSupported = CameraController.getNumberOfCameras();
-				String modeName = ApplicationScreen.getPluginManager().getActiveModeID();
-				SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ApplicationScreen
-						.getMainContext());
-				boolean sonyCamerasSettingOn = prefs.getBoolean(MainScreen.sSonyCamerasPref, false);
-				if (!sonyCamerasSettingOn
-						|| (iCamerasSupported > 2 && !(modeName.contains("video") || modeName.contains("single"))))
-				{
-					setCameraMode((CameraController.getCameraIndex() + 1) % 2, true);
-					return;
-				}
-
-				if (changeQuickControlIfVisible(button))
-					break;
-
-				RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.cameraLayout);
-				if (layout.getVisibility() == View.GONE)
-				{
-					quickControlsVisible = true;
-					unselectPrimaryTopMenuButtons(MODE_CAM);
-					hideSecondaryMenus();
-					showParams(MODE_CAM);
-				} else
-				{
-					quickControlsVisible = false;
-					unselectPrimaryTopMenuButtons(-1);
-					hideSecondaryMenus();
-				}
-			}
-			break;
-		case R.id.imageSizeButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
-
+				quickControlsVisible = false;
 				unselectPrimaryTopMenuButtons(-1);
 				hideSecondaryMenus();
-				((Panel) guiView.findViewById(R.id.topPanel)).setOpen(false, true);
-
-				imageSizeQuickSetting.showDialog();
-				break;
 			}
-		case R.id.colorEffectButton:
-			{
-				if (changeQuickControlIfVisible(button))
-					break;
+		}
+		else if (id == R.id.sceneButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
 
+			if (!isSceneEnabled)
+			{
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
+			}
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.scenemodeLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_SCENE);
+				hideSecondaryMenus();
+				showParams(MODE_SCENE);
+			}
+			else
+			{
+				quickControlsVisible = false;
 				unselectPrimaryTopMenuButtons(-1);
 				hideSecondaryMenus();
-				((Panel) guiView.findViewById(R.id.topPanel)).setOpen(false, true);
-
-				collorEffectQuickSetting.showDialog();
-				break;
 			}
+		}
+		else if (id == R.id.wbButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			if (!isWBEnabled)
+			{
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
+			}
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.wbLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_WB);
+				hideSecondaryMenus();
+				showParams(MODE_WB);
+			}
+			else
+			{
+				quickControlsVisible = false;
+				unselectPrimaryTopMenuButtons(-1);
+				hideSecondaryMenus();
+			}
+		}
+		else if (id == R.id.focusButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			if (!isFocusEnabled)
+			{
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
+			}
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.focusmodeLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_FOCUS);
+				hideSecondaryMenus();
+				showParams(MODE_FOCUS);
+			}
+			else
+			{
+				quickControlsVisible = false;
+				unselectPrimaryTopMenuButtons(-1);
+				hideSecondaryMenus();
+			}
+		}
+		else if (id == R.id.flashButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			if (!isFlashEnabled)
+			{
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
+			}
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.flashmodeLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_FLASH);
+				hideSecondaryMenus();
+				showParams(MODE_FLASH);
+			}
+			else
+			{
+				quickControlsVisible = false;
+				unselectPrimaryTopMenuButtons(-1);
+				hideSecondaryMenus();
+			}
+		}
+		else if (id == R.id.isoButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			if (!isIsoEnabled)
+			{
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
+			}
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.isoLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_ISO);
+				hideSecondaryMenus();
+				showParams(MODE_ISO);
+			}
+			else
+			{
+				quickControlsVisible = false;
+				unselectPrimaryTopMenuButtons(-1);
+				hideSecondaryMenus();
+			}
+		}
+		else if (id == R.id.meteringButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			if (!isMeteringEnabled)
+			{
+				showToast(null, Toast.LENGTH_SHORT, Gravity.CENTER,
+						ApplicationScreen.getAppResources().getString(R.string.settings_not_available), true, false);
+				return;
+			}
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.meteringLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_MET);
+				hideSecondaryMenus();
+				showParams(MODE_MET);
+			}
+			else
+			{
+				quickControlsVisible = false;
+				unselectPrimaryTopMenuButtons(-1);
+				hideSecondaryMenus();
+			}
+		}
+		else if (id == R.id.selfTimerButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			boolean show = preferences.getBoolean(MainScreen.sShowDelayedCapturePref, false);
+			if (show)
+			{
+				preferences.edit().putBoolean(MainScreen.sShowDelayedCapturePref, false).commit();
+			}
+			else
+			{
+				preferences.edit().putBoolean(MainScreen.sShowDelayedCapturePref, true).commit();
+			}
+
+			RotateImageView but = (RotateImageView) topMenuButtons.get(MODE_SELF_TIMER);
+			int icon_id = ICON_QC_SELF_TIMER_ACTIVE;
+			if (show)
+			{
+				icon_id = ICON_QC_SELF_TIMER_INACTIVE;
+			}
+			but.setImageDrawable(ApplicationScreen.getAppResources().getDrawable(icon_id));
+
+			initSettingsMenu(false);
+			hideSecondaryMenus();
+			unselectPrimaryTopMenuButtons(-1);
+
+			boolean showDelayedCapturePrefCommon = preferences
+					.getBoolean(MainScreen.sShowDelayedCapturePref, false);
+			if (selfTimer == null)
+			{
+				selfTimer = new SelfTimerAndPhotoTimeLapse();
+			}
+			selfTimer.addSelfTimerControl(showDelayedCapturePrefCommon);
+		}
+		else if (id == R.id.camerachangeButton)
+		{
+			// If mode is not video or single, then just switch back/front
+			// camera.
+			int iCamerasSupported = CameraController.getNumberOfCameras();
+			String modeName = ApplicationScreen.getPluginManager().getActiveModeID();
+			SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ApplicationScreen
+					.getMainContext());
+			boolean sonyCamerasSettingOn = prefs.getBoolean(MainScreen.sSonyCamerasPref, false);
+			if (!sonyCamerasSettingOn
+					|| (iCamerasSupported > 2 && !(modeName.contains("video") || modeName.contains("single"))))
+			{
+				setCameraMode((CameraController.getCameraIndex() + 1) % 2, true);
+				return;
+			}
+
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			RelativeLayout layout = (RelativeLayout) guiView.findViewById(R.id.cameraLayout);
+			if (layout.getVisibility() == View.GONE)
+			{
+				quickControlsVisible = true;
+				unselectPrimaryTopMenuButtons(MODE_CAM);
+				hideSecondaryMenus();
+				showParams(MODE_CAM);
+			}
+			else
+			{
+				quickControlsVisible = false;
+				unselectPrimaryTopMenuButtons(-1);
+				hideSecondaryMenus();
+			}
+		}
+		else if (id == R.id.imageSizeButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			unselectPrimaryTopMenuButtons(-1);
+			hideSecondaryMenus();
+			((Panel) guiView.findViewById(R.id.topPanel)).setOpen(false, true);
+
+			imageSizeQuickSetting.showDialog();
+		}
+		else if (id == R.id.colorEffectButton)
+		{
+			if (changeQuickControlIfVisible(button))
+				return;
+
+			unselectPrimaryTopMenuButtons(-1);
+			hideSecondaryMenus();
+			((Panel) guiView.findViewById(R.id.topPanel)).setOpen(false, true);
+
+			collorEffectQuickSetting.showDialog();
+		}
 
 		// EXPOSURE COMPENSATION BUTTONS (-\+)
-		case R.id.evMinusButton:
+		else if (id == R.id.evMinusButton)
+		{
 			expoMinus();
-			break;
-		case R.id.evPlusButton:
+		}
+		else if (id == R.id.evPlusButton)
+		{
 			expoPlus();
-			break;
-		default:
-			break;
 		}
 		//Commented out as decided as unnecessary SM 23.3.16	
 		//this.initSettingsMenu(false);
@@ -6267,42 +6291,45 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 	public boolean isTopMenuButtonEnabled(int iTopMenuButtonKey)
 	{
 		boolean isEnabled = false;
-		switch (iTopMenuButtonKey)
+		if (iTopMenuButtonKey == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			if (isSceneEnabled)
 				isEnabled = true;
-			break;
-		case MODE_WB:
+		}
+		else if (iTopMenuButtonKey == MODE_WB)
+		{
 			if (isWBEnabled)
 				isEnabled = true;
-			break;
-		case MODE_FOCUS:
+		}
+		else if (iTopMenuButtonKey == MODE_FOCUS)
+		{
 			if (isFocusEnabled)
 				isEnabled = true;
-			break;
-		case MODE_FLASH:
+		}
+		else if (iTopMenuButtonKey == MODE_FLASH)
+		{
 			if (isFlashEnabled)
 				isEnabled = true;
-			break;
-		case MODE_EV:
+		}
+		else if (iTopMenuButtonKey == MODE_EV)
+		{
 			if (isEVEnabled)
 				isEnabled = true;
-			break;
-		case MODE_ISO:
+		}
+		else if (iTopMenuButtonKey == MODE_ISO)
+		{
 			if (isIsoEnabled)
 				isEnabled = true;
-			break;
-		case MODE_MET:
+		}
+		else if (iTopMenuButtonKey == MODE_MET)
+		{
 			if (isMeteringEnabled)
 				isEnabled = true;
-			break;
-		case MODE_CAM:
+		}
+		else if (iTopMenuButtonKey == MODE_CAM)
+		{
 			if (isCameraChangeEnabled)
 				isEnabled = true;
-			break;
-		default:
-			break;
 		}
 
 		return isEnabled;
@@ -6360,31 +6387,33 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 		AbsListView.LayoutParams params = new AbsListView.LayoutParams(LayoutParams.WRAP_CONTENT, modeHeight);
 
 		List<View> views = null;
-		switch (iButton)
+		if (iButton == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			views = activeScene;
-			break;
-		case MODE_WB:
+		}
+		else if (iButton == MODE_WB)
+		{
 			views = activeWB;
-			break;
-		case MODE_FOCUS:
+		}
+		else if (iButton == MODE_FOCUS)
+		{
 			views = activeFocus;
-			break;
-		case MODE_FLASH:
+		}
+		else if (iButton == MODE_FLASH)
+		{
 			views = activeFlash;
-			break;
-		case MODE_ISO:
+		}
+		else if (iButton == MODE_ISO)
+		{
 			views = activeISO;
-			break;
-		case MODE_MET:
+		}
+		else if (iButton == MODE_MET)
+		{
 			views = activeMetering;
-			break;
-		case MODE_CAM:
+		}
+		else if (iButton == MODE_CAM)
+		{
 			views = activeCams;
-			break;
-		default:
-			break;
 		}
 
 		if (views != null)
@@ -6397,34 +6426,37 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 			}
 		}
 
-		switch (iButton)
+		if (iButton == MODE_EV)
 		{
-		case MODE_EV:
 			guiView.findViewById(R.id.evLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_SCENE:
+		}
+		else if (iButton == MODE_SCENE)
+		{
 			guiView.findViewById(R.id.scenemodeLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_WB:
+		}
+		else if (iButton == MODE_WB)
+		{
 			guiView.findViewById(R.id.wbLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_FOCUS:
+		}
+		else if (iButton == MODE_FOCUS)
+		{
 			guiView.findViewById(R.id.focusmodeLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_FLASH:
+		}
+		else if (iButton == MODE_FLASH)
+		{
 			guiView.findViewById(R.id.flashmodeLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_ISO:
+		}
+		else if (iButton == MODE_ISO)
+		{
 			guiView.findViewById(R.id.isoLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_MET:
+		}
+		else if (iButton == MODE_MET)
+		{
 			guiView.findViewById(R.id.meteringLayout).setVisibility(View.VISIBLE);
-			break;
-		case MODE_CAM:
+		}
+		else if (iButton == MODE_CAM)
+		{
 			guiView.findViewById(R.id.cameraLayout).setVisibility(View.VISIBLE);
-			break;
-		default:
-			break;
 		}
 
 		quickControlsVisible = true;
@@ -6452,54 +6484,65 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 
 	private void setCameraParameterValue(int iParameter, int sValue)
 	{
-		switch (iParameter)
+		if (iParameter == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			mSceneMode = sValue;
-			break;
-		case MODE_WB:
+		}
+		else if (iParameter == MODE_WB)
+		{
 			mWB = sValue;
-			break;
-		case MODE_FOCUS:
+		}
+		else if (iParameter == MODE_FOCUS)
+		{
 			mFocusMode = sValue;
-			break;
-		case MODE_FLASH:
+		}
+		else if (iParameter == MODE_FLASH)
+		{
 			mFlashMode = sValue;
-			break;
-		case MODE_ISO:
+		}
+		else if (iParameter == MODE_ISO)
+		{
 			mISO = sValue;
-			break;
-		case MODE_MET:
+		}
+		else if (iParameter == MODE_MET)
+		{
 			mMeteringMode = sValue;
-			break;
-		case MODE_CAM:
+		}
+		else if (iParameter == MODE_CAM)
+		{
 			mCameraMode = sValue;
-			break;
-		default:
-			break;
 		}
 	}
 	
 	private int getCameraParameterValue(int iParameter)
 	{
-		switch (iParameter)
+		if (iParameter == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			return mSceneMode;
-		case MODE_WB:
+		}
+		else if (iParameter == MODE_WB)
+		{
 			return mWB;
-		case MODE_FOCUS:
+		}
+		else if (iParameter == MODE_FOCUS)
+		{
 			return mFocusMode;
-		case MODE_FLASH:
+		}
+		else if (iParameter == MODE_FLASH)
+		{
 			return mFlashMode;
-		case MODE_ISO:
+		}
+		else if (iParameter == MODE_ISO)
+		{
 			return mISO;
-		case MODE_MET:
+		}
+		else if (iParameter == MODE_MET)
+		{
 			return mMeteringMode;
-		case MODE_CAM:
+		}
+		else if (iParameter == MODE_CAM)
+		{
 			return mCameraMode;
-		default:
-			break;
 		}
 		
 		return -1;
@@ -6507,58 +6550,61 @@ public class AlmalenceGUI extends GUI implements SeekBar.OnSeekBarChangeListener
 	
 	private void setCameraParameterMode(int iParameter, int mode)
 	{
-		switch (iParameter)
+		if (iParameter == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			CameraController.setCameraSceneMode(mode);
-			break;
-		case MODE_WB:
+		}
+		else if (iParameter == MODE_WB)
+		{
 			CameraController.setCameraWhiteBalanceMode(mode);
-			break;
-		case MODE_FOCUS:
+		}
+		else if (iParameter == MODE_FOCUS)
+		{
 			CameraController.setCameraFocusMode(mode);
-			break;
-		case MODE_FLASH:
+		}
+		else if (iParameter == MODE_FLASH)
+		{
 			CameraController.setCameraFlashMode(mode);
-			break;
-		case MODE_ISO:
+		}
+		else if (iParameter == MODE_ISO)
+		{
 			CameraController.setCameraISO(mode);
-			break;
-		default:
-			break;
 		}
 	}
 	
 	private void setCameraParameterSupported(int iParameter, boolean isSupported)
 	{
-		switch (iParameter)
+		if (iParameter == MODE_SCENE)
 		{
-		case MODE_SCENE:
 			mSceneModeSupported = isSupported;
-			break;
-		case MODE_WB:
+		}
+		else if (iParameter == MODE_WB)
+		{
 			mWBSupported = isSupported;
-			break;
-		case MODE_FLASH:
+		}
+		else if (iParameter == MODE_FLASH)
+		{
 			mFlashModeSupported = isSupported;
-			break;
-		case MODE_FOCUS:
+		}
+		else if (iParameter == MODE_FOCUS)
+		{
 			mFocusModeSupported = isSupported;
-			break;
-		case MODE_ISO:
+		}
+		else if (iParameter == MODE_ISO)
+		{
 			mISOSupported = isSupported;
-			break;
-		case MODE_MET:
+		}
+		else if (iParameter == MODE_MET)
+		{
 			mMeteringAreasSupported = isSupported;
-			break;
-		case MODE_COLLOR_EFFECT:
+		}
+		else if (iParameter == MODE_COLLOR_EFFECT)
+		{
 			mCollorEffectsSupported = isSupported;
-			break;
-		case MODE_CAM:
+		}
+		else if (iParameter == MODE_CAM)
+		{
 			mCameraChangeSupported = isSupported;
-			break;
-		default:
-			break;
 		}
 	}
 

@@ -2525,6 +2525,7 @@ public class MainScreen extends ApplicationScreen
 			// not handled, so handle it ourselves (here's where you'd
 			// perform any handling of activity results not related to in-app
 			// billing...
+			ApplicationScreen.getPluginManager().onActivityResult(requestCode, resultCode, data);
 			super.onActivityResult(requestCode, resultCode, data);
 		} else
 		{

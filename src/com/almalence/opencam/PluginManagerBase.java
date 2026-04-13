@@ -732,11 +732,20 @@ abstract public class PluginManagerBase implements PluginManagerInterface
 
 	public void onFrameAvailable()
 	{
-		final Plugin plugin = pluginList.get(activeCapture);
-
-		if (plugin != null && plugin instanceof PluginCapture)
+		if (isCapturePreviewToGPU())
 		{
-			((PluginCapture) plugin).onFrameAvailable();
+			final Plugin plugin = pluginList.get(activeCapture);
+			if (plugin != null)
+			{
+				plugin.onFrameAvailable();
+			}
+		}
+		else
+		{
+			for (int i = 0; i < activeVF.size(); i++)
+			{
+				pluginList.get(activeVF.get(i)).onFrameAvailable();
+			}
 		}
 	}
 
@@ -1289,44 +1298,127 @@ abstract public class PluginManagerBase implements PluginManagerInterface
 	@Override
 	public boolean shouldPreviewToGPU()
 	{
+		if (isCapturePreviewToGPU())
+		{
+			return true;
+		}
+
+		for (int i = 0; i < activeVF.size(); i++)
+		{
+			if (pluginList.get(activeVF.get(i)).isGLSurfaceNeeded())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private boolean isCapturePreviewToGPU()
+	{
 		final Plugin plugin = pluginList.get(activeCapture);
 
 		if (plugin != null && (plugin instanceof PluginCapture))
 		{
 			return ((PluginCapture) plugin).shouldPreviewToGPU();
-		} else
-		{
-			return false;
 		}
+
+		return false;
 	}
 
 	public boolean isGLSurfaceNeeded()
 	{
-		boolean ret = false;
-		if (null != pluginList.get(activeCapture))
+		if (isCapturePreviewToGPU())
 		{
-			if (pluginList.get(activeCapture).isGLSurfaceNeeded())
-				ret = true;
+			return true;
 		}
-		return ret;
+
+		for (int i = 0; i < activeVF.size(); i++)
+		{
+			if (pluginList.get(activeVF.get(i)).isGLSurfaceNeeded())
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	public void onGLSurfaceCreated(GL10 gl, EGLConfig config)
 	{
-		if (null != pluginList.get(activeCapture))
+		if (isCapturePreviewToGPU())
+		{
 			pluginList.get(activeCapture).onGLSurfaceCreated(gl, config);
+		}
+		else
+		{
+			for (int i = 0; i < activeVF.size(); i++)
+			{
+				if (pluginList.get(activeVF.get(i)).isGLSurfaceNeeded())
+				{
+					pluginList.get(activeVF.get(i)).onGLSurfaceCreated(gl, config);
+				}
+			}
+		}
 	}
 
 	public void onGLSurfaceChanged(GL10 gl, int width, int height)
 	{
-		if (null != pluginList.get(activeCapture))
+		if (isCapturePreviewToGPU())
+		{
 			pluginList.get(activeCapture).onGLSurfaceChanged(gl, width, height);
+		}
+		else
+		{
+			for (int i = 0; i < activeVF.size(); i++)
+			{
+				if (pluginList.get(activeVF.get(i)).isGLSurfaceNeeded())
+				{
+					pluginList.get(activeVF.get(i)).onGLSurfaceChanged(gl, width, height);
+				}
+			}
+		}
 	}
 
 	public void onGLDrawFrame(GL10 gl)
 	{
-		if (null != pluginList.get(activeCapture))
+		if (isCapturePreviewToGPU())
+		{
 			pluginList.get(activeCapture).onGLDrawFrame(gl);
+		}
+		else
+		{
+			for (int i = 0; i < activeVF.size(); i++)
+			{
+				if (pluginList.get(activeVF.get(i)).isGLSurfaceNeeded())
+				{
+					pluginList.get(activeVF.get(i)).onGLDrawFrame(gl);
+				}
+			}
+		}
+	}
+
+	public void onActivityResult(int requestCode, int resultCode, Intent data)
+	{
+		for (int i = 0; i < activeVF.size(); i++)
+		{
+			pluginList.get(activeVF.get(i)).onActivityResult(requestCode, resultCode, data);
+		}
+
+		if (null != pluginList.get(activeCapture))
+		{
+			pluginList.get(activeCapture).onActivityResult(requestCode, resultCode, data);
+		}
+
+		if (null != pluginList.get(activeProcessing))
+		{
+			pluginList.get(activeProcessing).onActivityResult(requestCode, resultCode, data);
+		}
+
+		if (null != pluginList.get(activeExport))
+		{
+			pluginList.get(activeExport).onActivityResult(requestCode, resultCode, data);
+		}
 	}
 
 	// /////////////////////////////////////

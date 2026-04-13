@@ -38,6 +38,7 @@ public class VfGyroSensor implements Closeable, Handler.Callback
 {
 	private static final boolean	SMOOTH_MOTION		= true;
 	private static final boolean	EARLY_TIMESTAMP		= true; // false;
+	private static boolean		nativeAvailable		= false;
 
 	// custom VF GYRO sensor type
 	public static final int			TYPE_VF_GYROSCOPE	= Sensor.TYPE_GYROSCOPE | 0x01000000;
@@ -111,7 +112,8 @@ public class VfGyroSensor implements Closeable, Handler.Callback
 
 		doneWithNewData = true;
 
-		Initialize();
+		if (nativeAvailable)
+			Initialize();
 
 		m_listener = listener;
 		m_justStability = false;
@@ -149,13 +151,15 @@ public class VfGyroSensor implements Closeable, Handler.Callback
 
 	public void open()
 	{
-		Initialize();
+		if (nativeAvailable)
+			Initialize();
 	}
 
 	@Override
 	public void close() // throws IOException
 	{
-		Release();
+		if (nativeAvailable)
+			Release();
 	}
 
 	@Override
@@ -186,6 +190,9 @@ public class VfGyroSensor implements Closeable, Handler.Callback
 
 	public void NewData(byte[] data)
 	{
+		if (!nativeAvailable)
+			return;
+
 		if (EARLY_TIMESTAMP)
 			timestamp = System.nanoTime();
 
@@ -326,10 +333,22 @@ public class VfGyroSensor implements Closeable, Handler.Callback
 
 	public static native void FixDrift(float[] values, boolean updateDrift);
 
+	public static boolean isNativeAvailable()
+	{
+		return nativeAvailable;
+	}
+
 	static
 	{
-		System.loadLibrary("utils-image");
-		System.loadLibrary("almalib");
-		System.loadLibrary("almashot-pano");
+		try
+		{
+			System.loadLibrary("utils-image");
+			System.loadLibrary("almalib");
+			System.loadLibrary("almashot-pano");
+			nativeAvailable = true;
+		} catch (Throwable e)
+		{
+			nativeAvailable = false;
+		}
 	}
 }

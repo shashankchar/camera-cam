@@ -141,6 +141,9 @@ public class GyroVFPlugin extends PluginViewfinder
 
 		if (!mPrefHardwareGyroscope)
 		{
+			if (!VfGyroSensor.isNativeAvailable() || mVfGyroscope == null)
+				return;
+
 			mVfGyroscope.SetFrameParameters(this.previewWidth, this.previewHeight, this.viewAngleX, this.viewAngleY);
 		}
 	}
@@ -169,14 +172,6 @@ public class GyroVFPlugin extends PluginViewfinder
 		mMagnetometer = mSensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
 		mAccelerometer = mSensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
 
-		// to see if it helps to fix "can't load library error"
-		try
-		{
-			mVfGyroscope = new VfGyroSensor(null);
-		} catch (Exception e)
-		{
-			e.printStackTrace();
-		}
 		mSurfacePreviewAugmented = new AugmentedSurfaceView(this);
 		updatePreferences();
 	}
@@ -235,6 +230,9 @@ public class GyroVFPlugin extends PluginViewfinder
 
 		if (!this.mPrefHardwareGyroscope)
 		{
+			if (!VfGyroSensor.isNativeAvailable() || this.mVfGyroscope == null)
+				return;
+
 			this.mVfGyroscope.NewData(data);
 			if (mSurfacePreviewAugmented != null)
 			{
@@ -336,6 +334,9 @@ public class GyroVFPlugin extends PluginViewfinder
 
 			if (!mPrefHardwareGyroscope)
 			{
+				if (!VfGyroSensor.isNativeAvailable())
+					return;
+
 				if (mVfGyroscope == null)
 				{
 					mVfGyroscope = new VfGyroSensor(null);

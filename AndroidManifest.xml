@@ -9,7 +9,6 @@
 +++ -->
 <!-- -+-  -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-	  package="com.almalence.opencam"
       android:installLocation="auto"
       android:versionCode="146"
       android:versionName="3.52">
@@ -57,6 +56,7 @@
                   android:label="@string/app_name"
                   android:launchMode="singleInstance"
                   android:theme="@style/AlmalenceOpenCameraTheme"
+                  android:exported="true"
                   android:screenOrientation="portrait">
 		<!--  -+- -->
                     
@@ -114,7 +114,8 @@
 		<activity android:name="com.almalence.plugins.processing.hdr.ActivityAdjustments"
 		    						android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
 		
-		<receiver android:name=".HWButtonStart" >
+		<receiver android:name=".HWButtonStart"
+				  android:exported="true" >
 		    <intent-filter android:priority="1000">         
 		        <action android:name="android.intent.action.CAMERA_BUTTON" />
 		        <category android:name="android.intent.category.DEFAULT" />
@@ -158,6 +159,7 @@
 		
 		<activity android:name="com.almalence.widget.OpenCameraWidgetConfigureActivity"
    	    		  android:label="@string/app_name"
+				  android:exported="true"
                   android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen">
     		<intent-filter>
         		<action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
@@ -166,6 +168,7 @@
 		
 		<activity android:name="com.almalence.widget.OpenCameraSolidWidgetConfigureActivity"
    	    		  android:label="@string/app_name"
+				  android:exported="true"
                   android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen">
     		<intent-filter>
         		<action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
@@ -175,6 +178,7 @@
 		
 		<!-- WIDGET PROVIDERS -->
 		<receiver android:name="com.almalence.widget.OpenCameraWidgetProvider"
+				  android:exported="true"
 		    	  android:label="@string/widgetName" >
     		<intent-filter>
         		<action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -185,6 +189,7 @@
 		</receiver>
 		
 		<receiver android:name="com.almalence.widget.OpenCameraSolidWidgetProvider"
+				  android:exported="true"
 		    	  android:label="@string/widgetSolidName">
     		<intent-filter>
         		<action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -195,6 +200,7 @@
 		</receiver>
 		
 		<receiver android:name="com.almalence.widget.OpenCameraFullSolidWidgetProvider"
+				  android:exported="true"
 		    	  android:label="@string/widgetFullSolidName">
     		<intent-filter>
         		<action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -224,6 +230,4 @@
 	<uses-permission android:name="com.sec.android.iap.permission.BILLING" />
 	-->
 
-	<uses-sdk 	android:minSdkVersion="14"
-	    		android:targetSdkVersion="24"/>
 </manifest> 
